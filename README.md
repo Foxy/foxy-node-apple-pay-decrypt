@@ -5,7 +5,9 @@
 
 This package allows you to decrypt a token received from Apple Pay.
 
-This works in `node` and not on a browser, as it requires the built-in `crypto` package and secret keys (`.pem` files), which should never exist on the client anyway.
+This works in `node` and not on a browser, as it requires the built-in `crypto` package and secret keys (`.pem` files), which should never exist on the client anyway. It needs Node.js 16 or later.
+
+`decrypt()` verifies the token's signature before decrypting it, as Apple requires: the signing certificates must chain to Apple Root CA - G3 (bundled as `AppleRootCA-G3.pem`), the signature must cover the token's data, and the token must have been signed within five minutes of now. A token that fails any of these checks throws an error, so decrypt tokens as soon as you receive them.
 
 The decryption methodology of this package is largely taken from the [Gala Ruby Gem](https://github.com/spreedly/gala).
 
