@@ -1,8 +1,18 @@
 {
   "name": "@foxy.io/apple-pay-decrypt",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Enables decryption of Apple Pay tokens.",
   "main": "index.js",
+  "files": [
+    "index.js",
+    "AppleRootCA-G3.pem"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "test": "node --test test/index.test.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/FoxyCart/apple-pay-decrypt.git"
@@ -27,7 +37,6 @@
   },
   "dependencies": {
     "@fidm/x509": "^1.2.1",
-    "ec-key": "0.0.4",
-    "node-forge": "^0.10.0"
+    "node-forge": "^1.4.4"
   }
 }
